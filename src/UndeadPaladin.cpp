@@ -9,6 +9,7 @@
 
 #include "Config.h"
 #include "DBCStores.h"
+#include "DatabaseEnv.h"
 #include "Log.h"
 #include "ObjectMgr.h"
 #include "Player.h"
@@ -19,7 +20,7 @@
 
 namespace
 {
-    constexpr char const* MODULE_VERSION = "0.1.0";
+    constexpr char const* MODULE_VERSION = "0.1.1";
 
     constexpr uint32 SPELL_SUMMON_THALASSIAN_WARHORSE = 34769;
     constexpr uint32 SPELL_SUMMON_THALASSIAN_CHARGER  = 34767;
@@ -44,10 +45,12 @@ public:
         config.chargerDisplay  = sConfigMgr->GetOption<uint32>("UndeadPaladin.MountLook.ChargerDisplayId", 25280);
     }
 
-    // One line in the log saying whether the module's world data is in place.
+    // One line in the log saying whether the module's world data is in place. Runs after the
+    // database updater, so on a first install the module's SQL has already been applied.
     void OnStartup() override
     {
-        if (!sObjectMgr->GetPlayerInfo(RACE_UNDEAD_PLAYER, CLASS_PALADIN))
+        PlayerInfo const* info = sObjectMgr->GetPlayerInfo(RACE_UNDEAD_PLAYER, CLASS_PALADIN);
+        if (!info)
         {
             LOG_ERROR("server.loading", "mod-undead-paladin {}: no playercreateinfo row for Undead Paladin; the module's SQL has not been applied.", MODULE_VERSION);
             return;
@@ -57,6 +60,16 @@ public:
         {
             LOG_ERROR("server.loading", "mod-undead-paladin {}: skillraceclassinfo_dbc override missing; Undead Paladins can't use one-handed swords.", MODULE_VERSION);
             return;
+        }
+
+        // mod-individual-progression's starting action bar SQL deletes every paladin's bar; if it
+        // ran again after this module's (it changed upstream), put the Undead Paladin bar back.
+        // The core loaded the bars before this, so new characters get it from the next restart.
+        if (info->action.empty())
+        {
+            WorldDatabase.Execute("INSERT IGNORE INTO `playercreateinfo_action` (`race`, `class`, `button`, `action`, `type`) VALUES "
+                "(5, 2, 0, 6603, 0), (5, 2, 1, 21084, 0), (5, 2, 2, 635, 0), (5, 2, 3, 20577, 0), (5, 2, 10, 159, 128), (5, 2, 11, 4604, 128)");
+            LOG_WARN("server.loading", "mod-undead-paladin {}: the Undead Paladin starting action bar was missing and has been restored; it applies from the next restart.", MODULE_VERSION);
         }
 
         LOG_INFO("server.loading", "mod-undead-paladin {}: Undead Paladins enabled (mount look {}).", MODULE_VERSION, config.mountLook ? "on" : "off");

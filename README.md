@@ -3,7 +3,7 @@
 <div align="center">
 
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-0.1.0-green)](https://github.com/EvilTactician/mod-undead-paladin)
+[![Version](https://img.shields.io/badge/Version-0.1.1-green)](https://github.com/EvilTactician/mod-undead-paladin)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **AzerothCore module (WotLK 3.3.5a) that opens the Paladin class to the Undead, and nothing else. Needs a small client patch, built with the included script.**
@@ -48,7 +48,7 @@ Undead paladins too. Existing bots don't change.
 The worldserver log shows on startup:
 
 ```
-mod-undead-paladin 0.1.0: Undead Paladins enabled (mount look on).
+mod-undead-paladin 0.1.1: Undead Paladins enabled (mount look on).
 ```
 
 ## Client patch
@@ -82,8 +82,8 @@ that doesn't look right; running it again on its own output changes nothing.
 - All SQL files start with `zz_` so they run after mod-individual-progression's on a fresh database (AzerothCore
   applies module SQL in file name order). If mod-individual-progression later changes its
   `player_starting_skillbars.sql`, it runs again and clears every paladin's starting action bar, including this
-  module's. New Undead paladins then start with an empty bar; applying
-  `zz_undead_paladin_character.sql` by hand puts it back.
+  module's. The module notices at startup, puts the Undead Paladin bar back and logs a warning; it applies from
+  the next restart.
 - Server IDs used: creatures and spawns 9101001–9101002, CharStartOutfit rows 368–369.
 - `data/sql/uninstall/mod_undead_paladin_uninstall_world.sql` removes everything again (apply it by hand).
 
