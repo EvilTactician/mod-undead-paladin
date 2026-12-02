@@ -1,0 +1,26 @@
+[worldserver]
+
+###################################################################################################
+# mod-undead-paladin
+#
+# Paladin class for Undead. Character creation, skills, trainers and class quests are world
+# database data (applied automatically); only the mount look below is a setting.
+# Can be changed at runtime with .reload config.
+###################################################################################################
+
+#
+#    UndeadPaladin.MountLook.Enable
+#    UndeadPaladin.MountLook.WarhorseDisplayId
+#    UndeadPaladin.MountLook.ChargerDisplayId
+#        Description: Undead paladins summoning the Thalassian Warhorse or Charger ride these
+#                     creature display IDs instead. Blood Elf paladins keep the Thalassian horses,
+#                     and holiday mount looks (Brewfest, Winter Veil) still apply.
+#                     A display ID of 0 keeps the Thalassian look for that mount.
+#        Default:     1 (Enable)
+#                     29130 (WarhorseDisplayId, Black Skeletal Horse)
+#                     25280 (ChargerDisplayId, Acherus Deathcharger)
+#
+
+UndeadPaladin.MountLook.Enable = 1
+UndeadPaladin.MountLook.WarhorseDisplayId = 29130
+UndeadPaladin.MountLook.ChargerDisplayId = 25280
