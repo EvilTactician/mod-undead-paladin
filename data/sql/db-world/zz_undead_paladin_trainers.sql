@@ -49,6 +49,6 @@ INSERT INTO `creature_default_trainer` (`CreatureId`, `TrainerId`) VALUES
 -- Spawns: next to Dannal Stern in Deathknell, and on the ground floor of the Gallows' End Tavern
 -- in Brill, beside Austil de Mon.
 DELETE FROM `creature` WHERE `guid` IN (@ALDOUS, @EVELYN);
-INSERT INTO `creature` (`guid`, `id1`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `Comment`) VALUES
+INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `Comment`) VALUES
 (@ALDOUS, @ALDOUS, 0, 0, 0, 1, 1, 1, 1864.4, 1559.8, 94.7, 2.5, 300, 'mod-undead-paladin: Deathknell paladin trainer'),
 (@EVELYN, @EVELYN, 0, 0, 0, 1, 1, 1, 2258.5, 241.3, 33.717, 0.5, 300, 'mod-undead-paladin: Brill paladin trainer');
