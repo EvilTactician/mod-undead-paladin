@@ -3,7 +3,7 @@
 <div align="center">
 
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-0.1.2-green)](https://github.com/EvilTactician/mod-undead-paladin)
+[![Version](https://img.shields.io/badge/Version-0.1.3-green)](https://github.com/EvilTactician/mod-undead-paladin)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **AzerothCore module (WotLK 3.3.5a) that opens the Paladin class to the Undead, and nothing else. Needs a small client patch, built with the included script.**
@@ -48,7 +48,7 @@ Undead paladins too. Existing bots don't change.
 The worldserver log shows on startup:
 
 ```
-mod-undead-paladin 0.1.2: Undead Paladins enabled (mount look on).
+mod-undead-paladin 0.1.3: Undead Paladins enabled (mount look on).
 ```
 
 ## Client patch

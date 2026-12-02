@@ -20,7 +20,7 @@
 
 namespace
 {
-    constexpr char const* MODULE_VERSION = "0.1.2";
+    constexpr char const* MODULE_VERSION = "0.1.3";
 
     constexpr uint32 SPELL_SUMMON_THALASSIAN_WARHORSE = 34769;
     constexpr uint32 SPELL_SUMMON_THALASSIAN_CHARGER  = 34767;
