@@ -7,6 +7,8 @@
  * sent by the server, so no client change is needed for it, and Blood Elf paladins keep theirs.
  */
 
+#include <algorithm>
+
 #include "Config.h"
 #include "DBCStores.h"
 #include "DatabaseEnv.h"
@@ -20,7 +22,7 @@
 
 namespace
 {
-    constexpr char const* MODULE_VERSION = "1.0.0";
+    constexpr char const* MODULE_VERSION = "1.0.1";
 
     constexpr uint32 SPELL_SUMMON_THALASSIAN_WARHORSE = 34769;
     constexpr uint32 SPELL_SUMMON_THALASSIAN_CHARGER  = 34767;
@@ -62,14 +64,26 @@ public:
             return;
         }
 
-        // mod-individual-progression's starting action bar SQL deletes every paladin's bar; if it
-        // ran again after this module's (it changed upstream), put the Undead Paladin bar back.
-        // The core loaded the bars before this, so new characters get it from the next restart.
+        // mod-individual-progression's SQL for starting action bars and weapon skills deletes every
+        // paladin's rows; if it ran again after this module's (it changed upstream), put the Undead
+        // Paladin rows back. The core loaded them before this, so they apply from the next restart.
         if (info->action.empty())
         {
             WorldDatabase.Execute("INSERT IGNORE INTO `playercreateinfo_action` (`race`, `class`, `button`, `action`, `type`) VALUES "
                 "(5, 2, 0, 6603, 0), (5, 2, 1, 21084, 0), (5, 2, 2, 635, 0), (5, 2, 3, 20577, 0), (5, 2, 10, 159, 128), (5, 2, 11, 4604, 128)");
             LOG_WARN("server.loading", "mod-undead-paladin {}: the Undead Paladin starting action bar was missing and has been restored; it applies from the next restart.", MODULE_VERSION);
+        }
+
+        auto hasSkill = [info](uint16 skill)
+        {
+            return std::any_of(info->skills.begin(), info->skills.end(), [skill](PlayerCreateInfoSkill const& s) { return s.SkillId == skill; });
+        };
+
+        if (!hasSkill(SKILL_SWORDS) || !hasSkill(SKILL_MACES) || !hasSkill(SKILL_2H_MACES))
+        {
+            WorldDatabase.Execute("INSERT IGNORE INTO `playercreateinfo_skills` (`raceMask`, `classMask`, `skill`, `rank`, `comment`) VALUES "
+                "(16, 2, 43, 0, 'Undead Paladin - Swords'), (16, 2, 54, 0, 'Undead Paladin - Maces'), (16, 2, 160, 0, 'Undead Paladin - Two-Handed Maces')");
+            LOG_WARN("server.loading", "mod-undead-paladin {}: the Undead Paladin starting weapon skills were missing and have been restored; they apply from the next restart.", MODULE_VERSION);
         }
 
         LOG_INFO("server.loading", "mod-undead-paladin {}: Undead Paladins enabled (mount look {}).", MODULE_VERSION, config.mountLook ? "on" : "off");

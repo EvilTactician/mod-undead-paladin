@@ -22,6 +22,16 @@ INSERT INTO `playercreateinfo_action` (`race`, `class`, `button`, `action`, `typ
 (5, 2, 10, 159, 128),
 (5, 2, 11, 4604, 128);
 
+-- Starting weapon skills: Maces and Two-Handed Maces like Human and Dwarf paladins (the kit's
+-- Battleworn Hammer is a two-handed mace), plus Swords for the Forsaken. mod-individual-progression
+-- gives paladins' starting weapon skills by race and has no Undead entry; without it every paladin
+-- already gets these, and the extra rows change nothing.
+DELETE FROM `playercreateinfo_skills` WHERE `raceMask` = 16 AND `classMask` = 2;
+INSERT INTO `playercreateinfo_skills` (`raceMask`, `classMask`, `skill`, `rank`, `comment`) VALUES
+(16, 2, 43, 0, 'Undead Paladin - Swords'),
+(16, 2, 54, 0, 'Undead Paladin - Maces'),
+(16, 2, 160, 0, 'Undead Paladin - Two-Handed Maces');
+
 -- Starting outfit (male 368, female 369; the client's own rows end at 367): the Human/Dwarf
 -- paladin kit (Squire's Shirt, Pants and Boots, Battleworn Hammer, Hearthstone) plus
 -- Refreshing Spring Water and the Undead's Forest Mushroom Cap.

@@ -4,6 +4,7 @@
 
 DELETE FROM `playercreateinfo` WHERE `race` = 5 AND `class` = 2;
 DELETE FROM `playercreateinfo_action` WHERE `race` = 5 AND `class` = 2;
+DELETE FROM `playercreateinfo_skills` WHERE `raceMask` = 16 AND `classMask` = 2;
 DELETE FROM `charstartoutfit_dbc` WHERE `ID` IN (368, 369);
 DELETE FROM `skillraceclassinfo_dbc` WHERE `ID` = 886;
 DELETE FROM `skilllineability_dbc` WHERE `ID` IN (14784, 18308, 18311, 18314, 15252, 15253, 20090, 20092);
