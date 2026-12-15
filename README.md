@@ -77,6 +77,11 @@ Or write the four changed files with `--dbc-out OTHER_FOLDER` and pack them your
 (MPQ Editor: Wrath of the Lich King, Neutral locale). The script checks every row it changes and refuses a file
 that doesn't look right; running it again on its own output changes nothing.
 
+**Client mods with their own DBCs.** A patch only wins if it loads last, and patches in `Data/`
+load after those in `Data/enUS`. Project Reforged's `patch-P` changes none of these four files, so it
+doesn't clash, but a mod in `Data/` that did would hide this patch. If you combine all your modules'
+patches into one `Data/` patch that sorts last (`patch-Z`, say), include these four files in it.
+
 ## Notes
 
 - All SQL files start with `zz_` so they run after mod-individual-progression's on a fresh database (AzerothCore
