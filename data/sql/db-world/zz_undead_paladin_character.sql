@@ -4,23 +4,26 @@
 -- way it runs after mod-individual-progression's files (which rewrite starting action bars and
 -- outfits) on a fresh database.
 --
+-- Race and class are masks (Undead = 16, Paladin = 2), as in AzerothCore's playercreateinfo tables
+-- since its 2026_12_08_04 update.
+--
 -- The *_dbc tables override the server's DBC files row by row (same ID = replaced), so no server
 -- DBC file has to be swapped. The client gets the same rows from tools/build_client_patch.py.
 
 -- Start in Deathknell, at the same spot as every other Undead class.
-DELETE FROM `playercreateinfo` WHERE `race` = 5 AND `class` = 2;
-INSERT INTO `playercreateinfo` (`race`, `class`, `map`, `zone`, `position_x`, `position_y`, `position_z`, `orientation`) VALUES
-(5, 2, 0, 85, 1676.71, 1678.31, 121.67, 2.70526);
+DELETE FROM `playercreateinfo` WHERE `raceMask` = 16 AND `classMask` = 2;
+INSERT INTO `playercreateinfo` (`raceMask`, `classMask`, `map`, `zone`, `position_x`, `position_y`, `position_z`, `orientation`) VALUES
+(16, 2, 0, 85, 1676.71, 1678.31, 121.67, 2.70526);
 
 -- Action bar: Attack, Seal of Righteousness, Holy Light, Cannibalize; water and Forest Mushroom Cap.
-DELETE FROM `playercreateinfo_action` WHERE `race` = 5 AND `class` = 2;
-INSERT INTO `playercreateinfo_action` (`race`, `class`, `button`, `action`, `type`) VALUES
-(5, 2, 0, 6603, 0),
-(5, 2, 1, 21084, 0),
-(5, 2, 2, 635, 0),
-(5, 2, 3, 20577, 0),
-(5, 2, 10, 159, 128),
-(5, 2, 11, 4604, 128);
+DELETE FROM `playercreateinfo_action` WHERE `raceMask` = 16 AND `classMask` = 2;
+INSERT INTO `playercreateinfo_action` (`raceMask`, `classMask`, `button`, `action`, `type`) VALUES
+(16, 2, 0, 6603, 0),
+(16, 2, 1, 21084, 0),
+(16, 2, 2, 635, 0),
+(16, 2, 3, 20577, 0),
+(16, 2, 10, 159, 128),
+(16, 2, 11, 4604, 128);
 
 -- Starting weapon skills: Maces and Two-Handed Maces like Human and Dwarf paladins (the kit's
 -- Battleworn Hammer is a two-handed mace), plus Swords for the Forsaken. mod-individual-progression

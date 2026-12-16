@@ -2,8 +2,8 @@
 -- Apply by hand (it is not in db-world, so the server never runs it). Existing Undead Paladin
 -- characters stay in the character database but can't log in properly without the module.
 
-DELETE FROM `playercreateinfo` WHERE `race` = 5 AND `class` = 2;
-DELETE FROM `playercreateinfo_action` WHERE `race` = 5 AND `class` = 2;
+DELETE FROM `playercreateinfo` WHERE `raceMask` = 16 AND `classMask` = 2;
+DELETE FROM `playercreateinfo_action` WHERE `raceMask` = 16 AND `classMask` = 2;
 DELETE FROM `playercreateinfo_skills` WHERE `raceMask` = 16 AND `classMask` = 2;
 DELETE FROM `charstartoutfit_dbc` WHERE `ID` IN (368, 369);
 DELETE FROM `skillraceclassinfo_dbc` WHERE `ID` = 886;
