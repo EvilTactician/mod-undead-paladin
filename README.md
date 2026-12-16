@@ -3,7 +3,7 @@
 <div align="center">
 
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-1.0.1-green)](https://github.com/EvilTactician/mod-undead-paladin)
+[![Version](https://img.shields.io/badge/Version-1.0.2-green)](https://github.com/EvilTactician/mod-undead-paladin)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 **AzerothCore module (WotLK 3.3.5a) that opens the Paladin class to the Undead, and nothing else. Needs a small client patch, built with the included script.**
@@ -39,6 +39,9 @@ Undead paladins too. Existing bots don't change.
 
 ## Install
 
+Needs an AzerothCore with the `2026_12_08_04` world database update (December 2026), which made the
+`playercreateinfo` tables use race and class masks.
+
 1. Put the `mod-undead-paladin` folder in `azerothcore/modules/` (the folder name must stay `mod-undead-paladin`).
 2. Rebuild the worldserver. The module's SQL (`data/sql/db-world/`) is applied automatically on startup.
 3. Copy `conf/mod_undead_paladin.conf.dist` to your config folder as `mod_undead_paladin.conf`.
@@ -48,7 +51,7 @@ Undead paladins too. Existing bots don't change.
 The worldserver log shows on startup:
 
 ```
-mod-undead-paladin 1.0.1: Undead Paladins enabled (mount look on).
+mod-undead-paladin 1.0.2: Undead Paladins enabled (mount look on).
 ```
 
 ## Client patch

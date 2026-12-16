@@ -22,7 +22,7 @@
 
 namespace
 {
-    constexpr char const* MODULE_VERSION = "1.0.1";
+    constexpr char const* MODULE_VERSION = "1.0.2";
 
     constexpr uint32 SPELL_SUMMON_THALASSIAN_WARHORSE = 34769;
     constexpr uint32 SPELL_SUMMON_THALASSIAN_CHARGER  = 34767;
@@ -69,8 +69,8 @@ public:
         // Paladin rows back. The core loaded them before this, so they apply from the next restart.
         if (info->action.empty())
         {
-            WorldDatabase.Execute("INSERT IGNORE INTO `playercreateinfo_action` (`race`, `class`, `button`, `action`, `type`) VALUES "
-                "(5, 2, 0, 6603, 0), (5, 2, 1, 21084, 0), (5, 2, 2, 635, 0), (5, 2, 3, 20577, 0), (5, 2, 10, 159, 128), (5, 2, 11, 4604, 128)");
+            WorldDatabase.Execute("INSERT IGNORE INTO `playercreateinfo_action` (`raceMask`, `classMask`, `button`, `action`, `type`) VALUES "
+                "(16, 2, 0, 6603, 0), (16, 2, 1, 21084, 0), (16, 2, 2, 635, 0), (16, 2, 3, 20577, 0), (16, 2, 10, 159, 128), (16, 2, 11, 4604, 128)");
             LOG_WARN("server.loading", "mod-undead-paladin {}: the Undead Paladin starting action bar was missing and has been restored; it applies from the next restart.", MODULE_VERSION);
         }
 
